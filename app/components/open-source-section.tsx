@@ -108,8 +108,9 @@ export function OpenSourceSection() {
 
             <p className="text-muted-foreground mb-8 text-pretty leading-relaxed">
               Strafe is built on the principles of transparency, privacy, and
-              community ownership. Our entire codebase is available under a
-              permissive open source license.
+              community ownership. Our entire codebase is open source under the
+              GNU AGPL v3: anyone can read, run and improve it, and anyone who
+              runs a modified version for others has to share their changes too.
             </p>
 
             <div className="space-y-4 mb-8">
