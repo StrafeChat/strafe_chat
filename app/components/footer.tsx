@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Github, Twitter } from "lucide-react";
+import { Github } from "lucide-react";
 
 const footerLinks = {
   Product: ["Features", "Download", "Changelog", "Discord"],

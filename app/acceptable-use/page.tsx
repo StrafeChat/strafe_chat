@@ -125,7 +125,7 @@ export default function AcceptableUsePolicy() {
                 Space owners can set their own rules and moderate their spaces
               </li>
               <li>
-                Users can block or mute other users they don't want to interact
+                Users can block or mute other users they don&apos;t want to interact
                 with
               </li>
               <li>

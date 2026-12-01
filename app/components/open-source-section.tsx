@@ -25,55 +25,69 @@ type CommitResponse = {
   };
 };
 
+const REPO_URL = "https://api.github.com/repos/StrafeChat/web.strafe.chat";
+
+/** The web client's repository and a year of its commit activity (52 weeks x 7 days, each
+ * 0-1), from sessionStorage when this tab has fetched them already. */
+async function loadRepoActivity(): Promise<{ repo: RepoResponse; grid: number[][] }> {
+  const cachedRepo = sessionStorage.getItem("repo");
+  const cachedGrid = sessionStorage.getItem("commitGrid");
+  if (cachedRepo && cachedGrid) {
+    return { repo: JSON.parse(cachedRepo) as RepoResponse, grid: JSON.parse(cachedGrid) as number[][] };
+  }
+
+  const [repo, commits] = await Promise.all([
+    fetch(REPO_URL).then((r) => r.json() as Promise<RepoResponse>),
+    fetch(`${REPO_URL}/commits?per_page=100`).then((r) => r.json() as Promise<CommitResponse[]>),
+  ]);
+  if (typeof repo?.stargazers_count !== "number") {
+    // GitHub's rate-limit answer: nothing to show, and nothing worth caching.
+    throw new Error("GitHub repository details unavailable");
+  }
+
+  const map = new Map<string, number>();
+  // A rate-limited answer is an object, not a list: show an empty grid rather than fail.
+  for (const c of Array.isArray(commits) ? commits : []) {
+    const day = c.commit.author.date.slice(0, 10);
+    map.set(day, (map.get(day) ?? 0) + 1);
+  }
+
+  const today = new Date();
+  const grid: number[][] = [];
+  for (let i = 0; i < 52; i++) {
+    const col: number[] = [];
+    for (let j = 0; j < 7; j++) {
+      const date = new Date(today);
+      date.setDate(today.getDate() - (51 - i) * 7 - (6 - j));
+      const count = map.get(date.toISOString().slice(0, 10)) ?? 0;
+      col.push(Math.min(count / 4, 1));
+    }
+    grid.push(col);
+  }
+
+  sessionStorage.setItem("repo", JSON.stringify(repo));
+  sessionStorage.setItem("commitGrid", JSON.stringify(grid));
+  return { repo, grid };
+}
+
 export function OpenSourceSection() {
   const [repo, setRepo] = useState<RepoResponse | null>(null);
   const [commitGrid, setCommitGrid] = useState<number[][]>([]);
 
   useEffect(() => {
-    const cachedRepo = sessionStorage.getItem("repo");
-    const cachedGrid = sessionStorage.getItem("commitGrid");
-
-    if (cachedRepo) setRepo(JSON.parse(cachedRepo) as RepoResponse);
-    if (cachedGrid) setCommitGrid(JSON.parse(cachedGrid) as number[][]);
-
-    if (cachedRepo && cachedGrid) return;
-
-    Promise.all([
-      fetch("https://api.github.com/repos/StrafeChat/web.strafe.chat").then(
-        (r) => r.json() as Promise<RepoResponse>,
-      ),
-      fetch(
-        "https://api.github.com/repos/StrafeChat/web.strafe.chat/commits?per_page=100",
-      ).then((r) => r.json() as Promise<CommitResponse[]>),
-    ]).then(([repoData, commits]) => {
-      setRepo(repoData);
-      sessionStorage.setItem("repo", JSON.stringify(repoData));
-
-      const map = new Map<string, number>();
-
-      commits.forEach((c) => {
-        const day = c.commit.author.date.slice(0, 10);
-        map.set(day, (map.get(day) ?? 0) + 1);
+    let cancelled = false;
+    loadRepoActivity()
+      .then(({ repo, grid }) => {
+        if (cancelled) return;
+        setRepo(repo);
+        setCommitGrid(grid);
+      })
+      .catch(() => {
+        // Offline or GitHub unreachable: the section renders without the live numbers.
       });
-
-      const today = new Date();
-      const grid: number[][] = [];
-
-      for (let i = 0; i < 52; i++) {
-        const col: number[] = [];
-        for (let j = 0; j < 7; j++) {
-          const date = new Date(today);
-          date.setDate(today.getDate() - (51 - i) * 7 - (6 - j));
-          const key = date.toISOString().slice(0, 10);
-          const count = map.get(key) ?? 0;
-          col.push(Math.min(count / 4, 1));
-        }
-        grid.push(col);
-      }
-
-      setCommitGrid(grid);
-      sessionStorage.setItem("commitGrid", JSON.stringify(grid));
-    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
@@ -176,7 +190,7 @@ export function OpenSourceSection() {
                       {new Date(repo.updated_at).toLocaleDateString()}
                     </span>
                     <span className="text-primary">
-                      {repo.license?.name ?? "MIT license"}
+                      {repo.license?.name ?? ""}
                     </span>
                   </div>
                 )}

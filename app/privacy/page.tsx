@@ -193,7 +193,7 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4">
-              10. Age Verification and Children's Privacy
+              10. Age Verification and Children&apos;s Privacy
             </h2>
             <p className="text-neutral-400 leading-relaxed">
               We collect date of birth during registration for age verification
