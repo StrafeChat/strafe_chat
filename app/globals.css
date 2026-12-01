@@ -30,3 +30,27 @@
   --color-input: hsl(0 0% 18%);
   --color-ring: hsl(118 28% 45%);
 }
+/* The app preview's scrollbars, as the Strafe client draws them (web.strafe.chat src/index.css). */
+.strafe-client-preview * {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(0 0% 28% / 0.6) transparent;
+}
+
+.strafe-client-preview *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.strafe-client-preview *::-webkit-scrollbar-track,
+.strafe-client-preview *::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.strafe-client-preview *::-webkit-scrollbar-thumb {
+  background: hsl(0 0% 28% / 0.5);
+  border-radius: 4px;
+}
+
+.strafe-client-preview *::-webkit-scrollbar-thumb:hover {
+  background: hsl(0 0% 35% / 0.6);
+}
