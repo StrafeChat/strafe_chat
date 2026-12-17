@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Github } from "lucide-react";
 
 const footerLinks = {
-  Product: ["Features", "Download", "Changelog", "Strafe Space"],
+  Product: ["Features", "Download", "Changelog"],
   Resources: ["Documentation", "API Reference", "Community"],
   Legal: ["Privacy Policy", "Terms of Service", "Acceptable Use"],
 };
@@ -13,8 +13,6 @@ const legalPaths: Record<string, string> = {
   "Terms of Service": "/terms",
   "Acceptable Use": "/acceptable-use",
   Download: "/download",
-  // The official Strafe space, on Strafe itself.
-  "Strafe Space": "https://app.strafe.chat/invite/strafe",
   Features: "#features",
   // The developer docs are served by the web client on every instance, at /docs/.
   Documentation: "https://app.strafe.chat/docs/",
