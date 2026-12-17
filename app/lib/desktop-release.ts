@@ -5,7 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 /** Where the desktop app's installers come from: its GitHub releases. */
 export const DESKTOP_REPO = "StrafeChat/desktop";
 export const RELEASES_URL = `https://github.com/${DESKTOP_REPO}/releases`;
-export const WEB_APP_URL = "https://app.strafe.chat";
+export const WEB_APP_URL = "https://strafe.chat/app";
 
 export type Platform = "windows" | "mac" | "linux";
 

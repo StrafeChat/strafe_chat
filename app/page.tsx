@@ -64,7 +64,7 @@ export default function Home() {
                 size="lg"
                 variant="outline"
                 className="gap-2 rounded-full px-8 bg-transparent border-border text-foreground hover:bg-muted"
-                onClick={() => router.push("https://app.strafe.chat")}
+                onClick={() => router.push("https://strafe.chat/app")}
               >
                 <Globe className="size-4" />
                 Open Web
