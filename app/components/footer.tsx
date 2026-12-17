@@ -14,13 +14,13 @@ const legalPaths: Record<string, string> = {
   "Acceptable Use": "/acceptable-use",
   Download: "/download",
   // The official Strafe space, on Strafe itself.
-  "Strafe Space": "https://app.strafe.chat/invite/CATAHMjw",
+  "Strafe Space": "https://app.strafe.chat/invite/strafe",
   Features: "#features",
   // The developer docs are served by the web client on every instance, at /docs/.
   Documentation: "https://app.strafe.chat/docs/",
   "API Reference": "https://app.strafe.chat/docs/rest/",
-  // The Strafe community space, on Strafe itself.
-  Community: "https://app.strafe.chat/invite/ePOILtxn",
+  // The official Strafe space, on Strafe itself.
+  Community: "https://app.strafe.chat/invite/strafe",
 };
 
 export function Footer() {
@@ -43,7 +43,7 @@ export function Footer() {
             </p>
             <div className="flex gap-4">
               <Link
-                href="https://app.strafe.chat/invite/CATAHMjw"
+                href="https://app.strafe.chat/invite/strafe"
                 className="text-muted-foreground hover:text-foreground transition-colors"
                 aria-label="Strafe Space"
               >
