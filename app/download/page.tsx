@@ -28,8 +28,8 @@ export default function DownloadPage() {
   const { release, failed } = useDesktopRelease();
   const platform = usePlatform();
   const mine = platform ? PLATFORMS[platform] : null;
-  // Windows and Linux have one obvious file; a Mac's chip cannot be told from the browser,
-  // so both builds are offered.
+  
+  
   const primary = mine ? (platform === "mac" ? mine.downloads : mine.downloads.slice(0, 1)) : [];
 
   return (

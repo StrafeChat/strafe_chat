@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { preconnect } from "react-dom";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,6 +28,8 @@ export const metadata: Metadata = {
     'VOIP',
   ],
   authors: [{ name: 'Strafe' }],
+  icons: { icon: '/favicon.ico' },
+  manifest: '/manifest.webmanifest',
   openGraph: {
     type: 'website',
     url: 'https://strafe.chat/',
@@ -55,8 +58,41 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#5A9056',
-}
+  themeColor: "#5A9056",
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Strafe",
+  url: "https://strafe.chat",
+  logo: "https://strafe.chat/favicon.ico",
+  description:
+    "Strafe is a privacy-first, federated and self-hostable chat platform. Open source under AGPL-3.0.",
+  sameAs: [
+    "https://github.com/StrafeChat",
+    "https://x.com/strafechat",
+    "https://reddit.com/r/strafechat",
+  ],
+};
+
+const softwareJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Strafe",
+  applicationCategory: "CommunicationApplication",
+  operatingSystem: "Web, Windows, macOS, Linux, Android, iOS",
+  url: "https://strafe.chat",
+  description:
+    "Spaces with rooms and roles, private messages, encrypted voice and video. Self-hostable and end-to-end encrypted.",
+  license: "https://www.gnu.org/licenses/agpl-3.0",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+  author: { "@type": "Organization", name: "Strafe" },
+};
 
 
 export default function RootLayout({
@@ -64,11 +100,19 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  preconnect("https://strafe.chat");
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
+      <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([organizationJsonLd, softwareJsonLd]),
+          }}
+        />
         {children}
       </body>
     </html>

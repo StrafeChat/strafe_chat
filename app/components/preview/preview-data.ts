@@ -1,5 +1,5 @@
-// Content for the landing page's preview of the Strafe client. Avatars are the client's
-// default avatars (public/avatars/default/0-7.png); colours are role colours.
+
+
 
 export type Status = "online" | "idle" | "dnd" | "offline";
 
@@ -24,7 +24,6 @@ export const people = {
 
 export type PersonId = keyof typeof people;
 
-/** Whoever is looking at the preview. */
 export const me: PersonId = "mira";
 
 export interface Reaction {
@@ -37,7 +36,6 @@ export interface Message {
   author: PersonId;
   time: string;
   text: string;
-  /** Index of the message this one replies to, in the same room. */
   replyTo?: number;
   reactions?: Reaction[];
 }
@@ -47,11 +45,9 @@ export interface Room {
   name: string;
   kind: "text" | "voice" | "announcement";
   unread?: boolean;
-  /** Who is in a voice room. */
   inVoice?: PersonId[];
   topic?: string;
   messages?: Message[];
-  /** Index of the first unread message, for the "New messages" line. */
   newFrom?: number;
 }
 
@@ -73,7 +69,6 @@ export interface Space {
   unread?: boolean;
   owner: PersonId;
   sections: Section[];
-  /** Hoisted roles, highest first; everyone else is grouped by online/offline. */
   roles: Role[];
   members: PersonId[];
 }

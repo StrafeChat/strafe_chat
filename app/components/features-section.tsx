@@ -1,33 +1,49 @@
-import { features } from "@/app/data";
+const capabilities = [
+  {
+    title: "Markdown & embeds",
+    description:
+      "Code blocks, rich embeds and message links that open right in the app.",
+  },
+  {
+    title: "File sharing",
+    description:
+      "Send whatever you need, on Nebula (our storage) or your own. No arbitrary caps.",
+  },
+  {
+    title: "Roles & permissions",
+    description:
+      "Sections, announcement rooms, roles and per-room permissions keep order at any size.",
+  },
+  {
+    title: "Cross-platform",
+    description:
+      "Web, desktop and mobile apps built on one core, keeping your chats in sync.",
+  },
+  {
+    title: "Accessible, in 6 languages",
+    description:
+      "Text size, motion and keybind settings; English, Spanish, French, German, Portuguese and Arabic.",
+  },
+  {
+    title: "Self-hosting in one command",
+    description:
+      "The deploy repository needs one host, one domain and one .env file.",
+  },
+];
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="relative py-24 px-6">
+    <section id="features" aria-labelledby="features-heading" className="relative scroll-mt-28 px-6 py-20">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Everything you need to communicate
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-pretty leading-relaxed">
-            Strafe combines powerful features with a commitment to privacy and
-            open source values.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="group p-6 rounded-xl border border-border bg-card/50 hover:bg-card hover:border-primary/30 transition-all duration-300"
-            >
-              <div className="size-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                <feature.icon className="size-6 text-primary" />
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">
-                {feature.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {feature.description}
+        <h2 id="features-heading" className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          Everything you need to communicate
+        </h2>
+        <div className="mt-10 grid gap-x-16 gap-y-2 sm:grid-cols-2">
+          {capabilities.map((c) => (
+            <div key={c.title} className="border-t border-border py-5">
+              <h3 className="font-medium text-foreground">{c.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-pretty text-muted-foreground">
+                {c.description}
               </p>
             </div>
           ))}

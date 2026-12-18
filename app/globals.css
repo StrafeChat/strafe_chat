@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Mono", monospace;
+
   --color-background: hsl(0 0% 6%);
   --color-foreground: hsl(0 0% 95%);
 
@@ -30,7 +33,6 @@
   --color-input: hsl(0 0% 18%);
   --color-ring: hsl(118 28% 45%);
 }
-/* The app preview's scrollbars, as the Strafe client draws them (web.strafe.chat src/index.css). */
 .strafe-client-preview * {
   scrollbar-width: thin;
   scrollbar-color: hsl(0 0% 28% / 0.6) transparent;
@@ -53,4 +55,42 @@
 
 .strafe-client-preview *::-webkit-scrollbar-thumb:hover {
   background: hsl(0 0% 35% / 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reaction-pop {
+    animation: reaction-pop 0.25s ease-out;
+  }
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.55s ease-out,
+      transform 0.55s ease-out;
+  }
+  [data-reveal][data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reaction-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+:is(button, a, input, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+details[open] .faq-chevron {
+  transform: rotate(180deg);
 }

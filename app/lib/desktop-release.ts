@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-/** Where the desktop app's installers come from: its GitHub releases. */
 export const DESKTOP_REPO = "StrafeChat/desktop";
 export const RELEASES_URL = `https://github.com/${DESKTOP_REPO}/releases`;
 export const WEB_APP_URL = "https://strafe.chat/app";
@@ -10,19 +9,14 @@ export const WEB_APP_URL = "https://strafe.chat/app";
 export type Platform = "windows" | "mac" | "linux";
 
 export interface DownloadKind {
-  /** "Installer", "Apple Silicon", "AppImage"... */
   label: string;
-  /** What the file is, for the small print. */
   hint: string;
-  /** Picks the asset out of a release by file name (the names tauri-action produces). */
   match: RegExp;
 }
 
 export interface PlatformInfo {
   name: string;
-  /** A line under the platform's name on the download page, when there is something to say. */
   note?: string;
-  /** The first one is what a plain "Download for X" button gives. */
   downloads: DownloadKind[];
 }
 
@@ -36,7 +30,6 @@ export const PLATFORMS: Record<Platform, PlatformInfo> = {
   },
   mac: {
     name: "macOS",
-    // Releases are signed ad hoc, not notarized, so Gatekeeper wants one approval (desktop#1).
     note: "First launch: open Strafe, then click Open Anyway in System Settings → Privacy & Security. It is not notarized by Apple yet.",
     downloads: [
       { label: "Apple Silicon", hint: "M1 and newer (.dmg)", match: /_aarch64\.dmg$/i },
@@ -79,7 +72,6 @@ type GitHubRelease = {
   assets: { name: string; browser_download_url: string; size: number }[];
 };
 
-/** The OS this browser runs on, or null on a phone or tablet (and anything else). */
 export function detectPlatform(): Platform | null {
   if (typeof navigator === "undefined") return null;
   const ua = navigator.userAgent;
@@ -92,7 +84,6 @@ export function detectPlatform(): Platform | null {
 
 const subscribeToNothing = () => () => {};
 
-/** The detected platform: null in the prerendered HTML, settled on the client (no hydration mismatch, no effect). */
 export function usePlatform(): Platform | null {
   return useSyncExternalStore(subscribeToNothing, detectPlatform, () => null);
 }
@@ -101,11 +92,6 @@ export function assetFor(release: DesktopRelease | null, kind: DownloadKind): Re
   return release?.assets.find((a) => kind.match.test(a.name));
 }
 
-/**
- * The link a download button carries: the file itself once the release is known, the
- * releases page until then (and if GitHub could not be reached), so a click always lands
- * somewhere useful.
- */
 export function downloadUrl(release: DesktopRelease | null, kind: DownloadKind): string {
   return assetFor(release, kind)?.url ?? RELEASES_URL;
 }
@@ -127,7 +113,7 @@ function readCache(): DesktopRelease | null {
     const cached = sessionStorage.getItem(CACHE_KEY);
     return cached ? (JSON.parse(cached) as DesktopRelease) : null;
   } catch {
-    return null; // storage may be unavailable; just ask GitHub
+    return null;
   }
 }
 
@@ -135,16 +121,32 @@ function writeCache(rel: DesktopRelease): void {
   try {
     sessionStorage.setItem(CACHE_KEY, JSON.stringify(rel));
   } catch {
-    // Fine without the cache.
   }
 }
 
-async function fetchLatest(): Promise<DesktopRelease> {
-  const res = await fetch(`https://api.github.com/repos/${DESKTOP_REPO}/releases?per_page=10`, {
-    headers: { Accept: "application/vnd.github+json" },
-  });
-  if (!res.ok) throw new Error(String(res.status));
-  const list = (await res.json()) as GitHubRelease[];
+let sharedFetch: Promise<DesktopRelease> | null = null;
+
+function fetchLatest(): Promise<DesktopRelease> {
+  if (!sharedFetch) {
+    sharedFetch = doFetchLatest().catch((err) => {
+      sharedFetch = null;
+      throw err;
+    });
+  }
+  return sharedFetch;
+}
+
+async function doFetchLatest(): Promise<DesktopRelease> {
+  const headers = { Accept: "application/vnd.github+json" };
+  let list: GitHubRelease[];
+  const stable = await fetch(`https://api.github.com/repos/${DESKTOP_REPO}/releases/latest`, { headers });
+  if (stable.ok) {
+    list = [(await stable.json()) as GitHubRelease];
+  } else {
+    const fallback = await fetch(`https://api.github.com/repos/${DESKTOP_REPO}/releases?per_page=1`, { headers });
+    if (!fallback.ok) throw new Error(String(fallback.status));
+    list = (await fallback.json()) as GitHubRelease[];
+  }
   const candidates = list.filter((r) => !r.draft && r.assets.length > 0);
   const pick = candidates.find((r) => !r.prerelease) ?? candidates[0];
   if (!pick) throw new Error("no release");
@@ -161,16 +163,15 @@ async function fetchLatest(): Promise<DesktopRelease> {
   return rel;
 }
 
-/**
- * The newest release of the desktop app, from GitHub, cached for the tab's lifetime like
- * the repository card. A proper release wins over a pre-release; otherwise the newest.
- * `failed` once GitHub could not be asked - links then fall back to the releases page.
- */
-export function useDesktopRelease(): { release: DesktopRelease | null; failed: boolean } {
+export function useDesktopRelease(enabled = true): {
+  release: DesktopRelease | null;
+  failed: boolean;
+} {
   const [release, setRelease] = useState<DesktopRelease | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    if (!enabled) return;
     let cancelled = false;
     const cached = readCache();
     (cached ? Promise.resolve(cached) : fetchLatest())
@@ -183,7 +184,7 @@ export function useDesktopRelease(): { release: DesktopRelease | null; failed: b
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [enabled]);
 
   return { release, failed };
 }

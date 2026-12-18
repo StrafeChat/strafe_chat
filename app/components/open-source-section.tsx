@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Code, Github, Star, GitFork } from "lucide-react";
-import { Button } from "@/app/components/ui/button";
-import { reasons } from "@/app/data";
+import { useEffect, useRef, useState } from "react";
+import { Github, Star, GitFork } from "lucide-react";
+
+import { formatDate } from "@/app/lib/desktop-release";
 import Image from "next/image";
 type RepoResponse = {
   full_name: string;
@@ -27,8 +27,6 @@ type CommitResponse = {
 
 const REPO_URL = "https://api.github.com/repos/StrafeChat/web.strafe.chat";
 
-/** The web client's repository and a year of its commit activity (52 weeks x 7 days, each
- * 0-1), from sessionStorage when this tab has fetched them already. */
 async function loadRepoActivity(): Promise<{ repo: RepoResponse; grid: number[][] }> {
   const cachedRepo = sessionStorage.getItem("repo");
   const cachedGrid = sessionStorage.getItem("commitGrid");
@@ -41,12 +39,10 @@ async function loadRepoActivity(): Promise<{ repo: RepoResponse; grid: number[][
     fetch(`${REPO_URL}/commits?per_page=100`).then((r) => r.json() as Promise<CommitResponse[]>),
   ]);
   if (typeof repo?.stargazers_count !== "number") {
-    // GitHub's rate-limit answer: nothing to show, and nothing worth caching.
     throw new Error("GitHub repository details unavailable");
   }
 
   const map = new Map<string, number>();
-  // A rate-limited answer is an object, not a list: show an empty grid rather than fail.
   for (const c of Array.isArray(commits) ? commits : []) {
     const day = c.commit.author.date.slice(0, 10);
     map.set(day, (map.get(day) ?? 0) + 1);
@@ -73,8 +69,29 @@ async function loadRepoActivity(): Promise<{ repo: RepoResponse; grid: number[][
 export function OpenSourceSection() {
   const [repo, setRepo] = useState<RepoResponse | null>(null);
   const [commitGrid, setCommitGrid] = useState<number[][]>([]);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || active) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(true);
+            observer.disconnect();
+          }
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [active]);
+
+  useEffect(() => {
+    if (!active) return;
     let cancelled = false;
     loadRepoActivity()
       .then(({ repo, grid }) => {
@@ -83,68 +100,52 @@ export function OpenSourceSection() {
         setCommitGrid(grid);
       })
       .catch(() => {
-        // Offline or GitHub unreachable: the section renders without the live numbers.
       });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [active]);
 
   return (
-    <section id="open-source" className="relative py-24 px-6 hidden sm:block">
+    <section
+      ref={sectionRef}
+      id="open-source"
+      aria-labelledby="open-source-heading"
+      className="relative scroll-mt-28 px-6 py-20 hidden sm:block"
+    >
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-sm text-primary mb-6">
-              <Code className="size-4" />
-              Open Source
-            </div>
+            <p className="font-mono text-xs font-medium tracking-widest text-primary uppercase mb-5">
+              Open source
+            </p>
 
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6 text-balance">
+            <h2 id="open-source-heading" className="text-3xl sm:text-4xl font-bold text-foreground mb-6 text-balance">
               Free as in freedom,
               <br />
               not just free beer
             </h2>
 
             <p className="text-muted-foreground mb-8 text-pretty leading-relaxed">
-              Strafe is built on the principles of transparency, privacy, and
-              community ownership. Our entire codebase is open source under the
-              GNU AGPL v3: anyone can read, run and improve it, and anyone who
-              runs a modified version for others has to share their changes too.
+              Strafe is AGPL-3.0 through and through: read it, run your own
+              instance, improve it. If you offer a modified version to others,
+              you share your changes. That keeps forks honest.
             </p>
 
-            <div className="space-y-4 mb-8">
-              {reasons.map((reason) => (
-                <div key={reason.title} className="flex gap-4">
-                  <div className="size-2 rounded-full bg-primary mt-2 shrink-0" />
-                  <div>
-                    <h4 className="font-medium text-foreground">
-                      {reason.title}
-                    </h4>
-                    <p className="text-sm text-muted-foreground">
-                      {reason.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
             {repo && (
-              <Button className="rounded-full bg-primary hover:bg-primary-hover text-primary-foreground">
-                <a
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-center gap-2 w-full h-full"
-                >
-                  <Github className="size-4" />
-                  View on GitHub
-                </a>
-              </Button>
+              <a
+                href={repo.html_url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+              >
+                <Github className="size-4" />
+                View on GitHub
+              </a>
             )}
           </div>
 
-          <div className="relative p-8 rounded-2xl border border-border bg-card/50 backdrop-blur-sm">
+          <div className="relative p-8 rounded-2xl border border-border bg-card/50">
             <div className="absolute inset-0 rounded-2xl bg-linear-to-br from-primary/10 via-transparent to-transparent" />
 
             <div className="relative">
@@ -185,10 +186,9 @@ export function OpenSourceSection() {
 
               <div className="pt-6 border-t border-border">
                 {repo && (
-                  <div className="flex items-center justify-between text-sm mb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm mb-4">
                     <span className="text-muted-foreground">
-                      Last update:{" "}
-                      {new Date(repo.updated_at).toLocaleDateString()}
+                      Last update: {formatDate(repo.updated_at)}
                     </span>
                     <span className="text-primary">
                       {repo.license?.name ?? ""}

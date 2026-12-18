@@ -14,10 +14,10 @@ const legalPaths: Record<string, string> = {
   "Acceptable Use": "/acceptable-use",
   Download: "/download",
   Features: "#features",
-  // The developer docs are served by the web client on every instance, at /docs/.
+
   Documentation: "https://strafe.chat/docs/",
   "API Reference": "https://strafe.chat/docs/rest/",
-  // The official Strafe space, on Strafe itself.
+
   Community: "https://strafe.chat/invite/strafe",
 };
 
@@ -87,7 +87,7 @@ export function Footer() {
 
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h4 className="font-medium text-foreground mb-4">{category}</h4>
+              <h3 className="font-medium text-foreground mb-4">{category}</h3>
               <ul className="space-y-2">
                 {links.map((link) => (
                   <li key={link}>
