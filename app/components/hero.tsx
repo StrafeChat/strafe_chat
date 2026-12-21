@@ -14,10 +14,10 @@ import {
 const THEMES = [
   { id: "dark", label: "Strafe Dark", swatch: "#92c4a0", ring: "#24262b" },
   { id: "light", label: "Strafe Light", swatch: "#316443", ring: "#f6f9f4" },
-  { id: "midnight", label: "Midnight", swatch: "#92c4a0", ring: "#0a0b0e" },
+  { id: "midnight", label: "Midnight", swatch: "#92c4a0", ring: "#0a0b0e", file: "app-midnight-2" },
   { id: "dusk", label: "Dusk", swatch: "#b394d8", ring: "#221c2b" },
   { id: "ocean", label: "Ocean", swatch: "#6ea8e0", ring: "#1a2230" },
-] as const;
+] as const satisfies readonly { id: string; label: string; swatch: string; ring: string; file?: string }[];
 
 type ThemeId = (typeof THEMES)[number]["id"];
 
@@ -105,7 +105,7 @@ export function Hero() {
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={t.id}
-                src={`/screens/app-${t.id}.webp`}
+                src={`/screens/${"file" in t ? t.file : `app-${t.id}`}.webp`}
                 alt={
                   t.id === "dark"
                     ? "The Strafe desktop app: a space called Pixel Forge with its rooms on the left, a conversation in #general with an image and reactions, and the member list grouped by role."
