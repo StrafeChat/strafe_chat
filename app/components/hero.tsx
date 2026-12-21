@@ -14,6 +14,7 @@ import {
 const THEMES = [
   { id: "dark", label: "Strafe Dark", swatch: "#92c4a0", ring: "#24262b" },
   { id: "light", label: "Strafe Light", swatch: "#316443", ring: "#f6f9f4" },
+  { id: "midnight", label: "Midnight", swatch: "#92c4a0", ring: "#0a0b0e" },
   { id: "dusk", label: "Dusk", swatch: "#b394d8", ring: "#221c2b" },
   { id: "ocean", label: "Ocean", swatch: "#6ea8e0", ring: "#1a2230" },
 ] as const;
