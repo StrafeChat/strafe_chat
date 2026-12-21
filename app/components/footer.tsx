@@ -3,8 +3,8 @@ import Image from "next/image";
 import { Github } from "lucide-react";
 
 const footerLinks = {
-  Product: ["Features", "Download", "Changelog"],
-  Resources: ["Documentation", "API Reference", "Community"],
+  Product: ["Features", "Download", "Self-hosting", "Open Strafe"],
+  Resources: ["Documentation", "API Reference", "Community", "Source code"],
   Legal: ["Privacy Policy", "Terms of Service", "Acceptable Use"],
 };
 
@@ -13,7 +13,10 @@ const legalPaths: Record<string, string> = {
   "Terms of Service": "/terms",
   "Acceptable Use": "/acceptable-use",
   Download: "/download",
-  Features: "#features",
+  Features: "/#features",
+  "Self-hosting": "/#self-host",
+  "Open Strafe": "https://strafe.chat/app",
+  "Source code": "https://github.com/StrafeChat",
 
   Documentation: "https://strafe.chat/docs/",
   "API Reference": "https://strafe.chat/docs/rest/",
@@ -23,7 +26,7 @@ const legalPaths: Record<string, string> = {
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-border bg-card">
+    <footer className="border-t border-border">
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2 md:col-span-1">
@@ -34,10 +37,10 @@ export function Footer() {
                 width={32}
                 height={32}
               />
-              <span className="font-semibold text-foreground">Strafe</span>
+              <span className="font-display text-lg font-semibold text-foreground">Strafe</span>
             </Link>
             <p className="text-sm text-muted-foreground mb-4 text-pretty">
-              FOSS and Free Speech done right.
+              Open source chat for friends and communities. Private by design, yours to host.
             </p>
             <div className="flex gap-4">
               <Link
@@ -87,7 +90,7 @@ export function Footer() {
 
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h3 className="font-medium text-foreground mb-4">{category}</h3>
+              <h3 className="mb-4 text-sm font-semibold text-foreground">{category}</h3>
               <ul className="space-y-2">
                 {links.map((link) => (
                   <li key={link}>
@@ -106,14 +109,14 @@ export function Footer() {
 
         <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            {new Date().getFullYear()} Strafe. Open source under GNU Affero
+            © {new Date().getFullYear()} Strafe. Open source under GNU Affero
             General Public License v3.0.
           </p>
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
             <span>
               Designed with{" "}
               <Image
-                src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f95e.svg"
+                src="https://strafe.chat/cdn/v1/emoji/twemoji/1f95e.svg"
                 alt="pancake"
                 width={14}
                 height={14}
@@ -121,7 +124,7 @@ export function Footer() {
               />{" "}
               and{" "}
               <Image
-                src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/2764.svg"
+                src="https://strafe.chat/cdn/v1/emoji/twemoji/2764.svg"
                 alt="heart"
                 className="inline-block w-3.5 h-3.5"
                 width={14}

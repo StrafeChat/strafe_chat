@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowLeft, Download, ExternalLink, Globe, Laptop, Monitor, Terminal } from "lucide-react";
+import { ArrowUpRight, Download, Globe, Laptop, Monitor, Terminal } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { Navbar } from "@/app/components/navbar";
+import { Footer } from "@/app/components/footer";
 import {
   PLATFORMS,
   PLATFORM_ORDER,
@@ -20,162 +21,191 @@ import {
 const icons: Record<Platform, LucideIcon> = { windows: Monitor, mac: Laptop, linux: Terminal };
 
 const primaryButton =
-  "inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full text-sm font-medium bg-primary hover:bg-primary-hover text-primary-foreground transition-colors";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-primary-hover";
 const outlineButton =
-  "inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full text-sm font-medium border border-border text-foreground hover:bg-muted transition-colors";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-input px-6 text-[15px] font-medium text-foreground transition-colors hover:bg-muted";
 
 export default function DownloadPage() {
   const { release, failed } = useDesktopRelease();
   const platform = usePlatform();
   const mine = platform ? PLATFORMS[platform] : null;
-  
-  
+  // A Mac gets both builds up front, since the visitor may not know which chip they have.
   const primary = mine ? (platform === "mac" ? mine.downloads : mine.downloads.slice(0, 1)) : [];
 
   return (
-    <main className="min-h-screen bg-background text-foreground overflow-hidden relative">
-      <Link
-        href="/"
-        className="absolute top-6 left-6 inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors z-20"
-      >
-        <ArrowLeft className="size-4" />
-        Back to Home
-      </Link>
-
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 bg-linear-to-b from-background via-background to-background" />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 50% at 50% 0%, color-mix(in srgb, var(--color-primary), transparent 80%) 0%, transparent 60%)",
-          }}
-        />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
-      </div>
-
-      <div className="relative z-10 flex flex-col items-center min-h-screen px-6 pt-32 pb-20">
-        <h1 className="text-4xl sm:text-5xl font-bold mb-5 text-center text-balance">Download Strafe</h1>
-        <p className="text-lg text-muted-foreground mb-4 text-center max-w-2xl text-pretty leading-relaxed">
-          The desktop app for Windows, macOS and Linux. Sign in to any Strafe instance, keep
-          accounts from several of them side by side, and stay reachable for calls and mentions
-          with the window closed. Updates install themselves.
-        </p>
-
-        <p className="text-sm text-muted-foreground mb-10 flex items-center gap-2" aria-live="polite">
-          {release ? (
-            <>
-              <span>
-                Version {release.version} · {formatDate(release.publishedAt)}
-              </span>
-              {release.prerelease && (
-                <span className="px-2 py-0.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs">
-                  Pre-release
-                </span>
-              )}
-            </>
-          ) : failed ? (
-            <span>Latest release on GitHub</span>
-          ) : (
-            <span>Finding the latest version…</span>
-          )}
-        </p>
-
-        <div className="flex flex-wrap justify-center gap-4 mb-16">
-          {mine ? (
-            <>
-              {primary.map((kind) => (
-                <a key={kind.label} href={downloadUrl(release, kind)} className={primaryButton}>
-                  <Download className="size-4" />
-                  Download for {mine.name}
-                  {primary.length > 1 && <span className="opacity-80">· {kind.label}</span>}
-                </a>
-              ))}
-              <a href={WEB_APP_URL} className={outlineButton}>
-                <Globe className="size-4" />
-                Open the web app
-              </a>
-            </>
-          ) : (
-            <a href={WEB_APP_URL} className={primaryButton}>
-              <Globe className="size-4" />
-              Open Strafe in your browser
-            </a>
-          )}
-        </div>
-
-        <div className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-6">
-          {PLATFORM_ORDER.map((key) => {
-            const info = PLATFORMS[key];
-            const Icon = icons[key];
-            const current = key === platform;
-            return (
-              <section
-                key={key}
-                className={`p-6 rounded-xl border bg-card/50 backdrop-blur-sm transition-colors ${
-                  current ? "border-primary/40" : "border-border"
-                }`}
-                aria-labelledby={`platform-${key}`}
+    <>
+      <Navbar />
+      <main>
+        <section aria-labelledby="download-heading" className="overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24">
+          <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-[1fr_1.15fr]">
+            <div>
+              <h1
+                id="download-heading"
+                className="font-display text-5xl font-semibold tracking-[-0.03em] text-balance sm:text-6xl"
               >
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="size-11 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <Icon className="size-5 text-primary" />
-                  </div>
-                  <div>
-                    <h2 id={`platform-${key}`} className="font-semibold text-foreground">
-                      {info.name}
-                    </h2>
-                    {current && <p className="text-xs text-primary">Your computer</p>}
-                  </div>
-                </div>
-                {info.note && <p className="-mt-2 mb-4 text-sm text-muted-foreground text-pretty">{info.note}</p>}
-                <ul className="space-y-2">
-                  {info.downloads.map((kind) => {
-                    const asset = assetFor(release, kind);
-                    return (
-                      <li key={kind.label}>
-                        <a
-                          href={downloadUrl(release, kind)}
-                          className="group flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-background/40 px-4 py-3 hover:border-primary/40 hover:bg-card transition-colors"
-                        >
-                          <span className="min-w-0">
-                            <span className="block text-sm font-medium text-foreground">{kind.label}</span>
-                            <span className="block text-xs text-muted-foreground">{kind.hint}</span>
-                          </span>
-                          <span className="shrink-0 flex items-center gap-2 text-xs text-muted-foreground">
-                            {asset && <span>{formatSize(asset.size)}</span>}
-                            <Download className="size-4 text-primary opacity-70 group-hover:opacity-100 transition-opacity" />
-                          </span>
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
+                Download Strafe.
+              </h1>
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-pretty text-muted-foreground">
+                The desktop app for Windows, macOS and Linux. Sign in to any Strafe
+                instance, keep accounts from several side by side, and stay
+                reachable for calls and mentions with the window closed. Updates
+                install themselves.
+              </p>
 
-        <div className="w-full max-w-5xl mt-10 grid gap-3 text-sm text-muted-foreground">
-          <p>
-            <a
-              href={release?.url ?? RELEASES_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-foreground hover:text-primary transition-colors"
+              <div className="mt-9 flex flex-wrap gap-3">
+                {mine ? (
+                  <>
+                    {primary.map((kind) => (
+                      <a key={kind.label} href={downloadUrl(release, kind)} className={primaryButton}>
+                        <Download className="size-4" aria-hidden />
+                        {primary.length > 1 ? kind.label : `Download for ${mine.name}`}
+                      </a>
+                    ))}
+                    <a href={WEB_APP_URL} className={outlineButton}>
+                      Open in your browser
+                      <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden />
+                    </a>
+                  </>
+                ) : (
+                  <a href={WEB_APP_URL} className={primaryButton}>
+                    <Globe className="size-4" aria-hidden />
+                    Open Strafe in your browser
+                  </a>
+                )}
+              </div>
+
+              <p className="mt-5 flex items-center gap-2 text-sm text-muted-foreground" aria-live="polite">
+                {release ? (
+                  <>
+                    <span>
+                      Version {release.version}, released {formatDate(release.publishedAt)}
+                    </span>
+                    {release.prerelease && (
+                      <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-foreground">Pre-release</span>
+                    )}
+                  </>
+                ) : failed ? (
+                  <span>The latest release is on GitHub.</span>
+                ) : (
+                  <span>Finding the latest version…</span>
+                )}
+              </p>
+            </div>
+
+            <div className="relative hidden lg:block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/screens/app-dark.webp"
+                alt="The Strafe desktop app showing a space's rooms, a conversation and its member list."
+                width={2400}
+                height={1500}
+                className="block w-[130%] max-w-none rounded-xl border border-white/10 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="platforms-heading" className="border-y border-border bg-card">
+          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+            <h2
+              id="platforms-heading"
+              className="font-display text-3xl font-semibold tracking-[-0.02em] sm:text-4xl"
             >
-              All releases, with signatures, on GitHub
-              <ExternalLink className="size-3.5" />
-            </a>
-          </p>
-          <p>On a phone or tablet, Strafe runs in your browser: open {WEB_APP_URL.replace("https://", "")} and sign in.</p>
-          <p>
-            The Linux app runs on Chromium, so voice, video and screen sharing work there just as on
-            Windows and macOS, end-to-end encrypted. Coming from version 1.3 or earlier? It updates
-            itself; afterwards, enter your recovery code once to unlock your encrypted message history.
-          </p>
-        </div>
-      </div>
-    </main>
+              Every platform
+            </h2>
+
+            <div className="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
+              {PLATFORM_ORDER.map((key) => {
+                const info = PLATFORMS[key];
+                const Icon = icons[key];
+                const current = key === platform;
+                return (
+                  <section key={key} aria-labelledby={`platform-${key}`} className="flex flex-col">
+                    <div className="flex items-center gap-3">
+                      <Icon className="size-5 text-primary" aria-hidden strokeWidth={1.75} />
+                      <h3 id={`platform-${key}`} className="text-lg font-semibold">
+                        {info.name}
+                      </h3>
+                      {current && (
+                        <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+                          This computer
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-3 min-h-[3lh] text-sm leading-relaxed text-pretty text-muted-foreground">
+                      {info.note ?? "Windows 10 or newer. The installer is the usual choice; the MSI is for managed installs."}
+                    </p>
+                    <ul className="mt-5 border-t border-border">
+                      {info.downloads.map((kind) => {
+                        const asset = assetFor(release, kind);
+                        return (
+                          <li key={kind.label} className="border-b border-border">
+                            <a
+                              href={downloadUrl(release, kind)}
+                              className="group -mx-3 flex items-center justify-between gap-3 rounded-lg px-3 py-4 transition-colors hover:bg-muted"
+                            >
+                              <span className="min-w-0">
+                                <span className="block text-[15px] font-medium">{kind.label}</span>
+                                <span className="mt-0.5 block text-[13px] text-muted-foreground">{kind.hint}</span>
+                              </span>
+                              <span className="flex shrink-0 items-center gap-2.5 text-[13px] text-muted-foreground">
+                                {asset && <span className="tabular-nums">{formatSize(asset.size)}</span>}
+                                <Download
+                                  className="size-4 text-muted-foreground transition-colors group-hover:text-primary"
+                                  aria-hidden
+                                />
+                              </span>
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section aria-label="More ways to run Strafe" className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+          <div className="grid gap-10 md:grid-cols-3">
+            <div className="border-t border-border pt-6">
+              <h3 className="text-base font-semibold">On a phone or tablet</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+                Strafe runs in your browser: open{" "}
+                <a href={WEB_APP_URL} className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">
+                  {WEB_APP_URL.replace("https://", "")}
+                </a>{" "}
+                and sign in. Android and iOS apps are in preview.
+              </p>
+            </div>
+            <div className="border-t border-border pt-6">
+              <h3 className="text-base font-semibold">Coming from 1.3 or earlier on Linux</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+                The Linux app now runs on Chromium, so calls and screen sharing work as on Windows and
+                macOS. It updates itself; afterwards, enter your recovery code once to unlock your
+                encrypted history.
+              </p>
+            </div>
+            <div className="border-t border-border pt-6">
+              <h3 className="text-base font-semibold">Every release</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+                Older versions and the update signatures are published on GitHub with each release.
+              </p>
+              <a
+                href={release?.url ?? RELEASES_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-medium text-primary hover:text-primary-hover"
+              >
+                Releases on GitHub
+                <ArrowUpRight className="size-4" aria-hidden />
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 }

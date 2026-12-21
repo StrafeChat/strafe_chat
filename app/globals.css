@@ -1,66 +1,59 @@
 @import "tailwindcss";
 
+/* The palette is the client's own "Strafe Dark" theme (web.strafe.chat src/theme/themes.ts),
+   so the site and the app read as one product. */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Mono", monospace;
 
-  --color-background: hsl(0 0% 6%);
-  --color-foreground: hsl(0 0% 95%);
+  --color-background: #121316;
+  --color-foreground: #f0f1f3;
 
-  --color-card: hsl(0 0% 9%);
-  --color-card-foreground: hsl(0 0% 95%);
+  --color-card: #191b20;
+  --color-card-foreground: #f0f1f3;
+  --color-surface: #24262b;
 
-  --color-popover: hsl(0 0% 9%);
-  --color-popover-foreground: hsl(0 0% 95%);
+  --color-popover: #2b2e35;
+  --color-popover-foreground: #f0f1f3;
 
-  --color-primary: hsl(118 28% 45%);
-  --color-primary-foreground: hsl(0 0% 0%);
-  --color-primary-hover: hsl(118 28% 40%);
+  --color-primary: #92c4a0;
+  --color-primary-foreground: #10251a;
+  --color-primary-hover: #add5b7;
 
-  --color-secondary: hsl(0 0% 18%);
-  --color-secondary-foreground: hsl(0 0% 95%);
+  --color-secondary: #30333b;
+  --color-secondary-foreground: #e4e7ec;
 
-  --color-muted: hsl(0 0% 18%);
-  --color-muted-foreground: hsl(0 0% 75%);
+  --color-muted: #2a2d34;
+  --color-muted-foreground: #a9afba;
 
-  --color-accent: hsl(0 0% 18%);
-  --color-accent-foreground: hsl(0 0% 95%);
+  --color-accent: #383d46;
+  --color-accent-foreground: #f0f1f3;
 
-  --color-destructive: hsl(0 62% 30%);
-  --color-destructive-foreground: hsl(0 0% 95%);
+  --color-destructive: #c3444d;
+  --color-destructive-foreground: #ffffff;
 
-  --color-border: hsl(0 0% 18%);
-  --color-input: hsl(0 0% 18%);
-  --color-ring: hsl(118 28% 45%);
-}
-.strafe-client-preview * {
-  scrollbar-width: thin;
-  scrollbar-color: hsl(0 0% 28% / 0.6) transparent;
-}
+  --color-border: #2c2f36;
+  --color-input: #3d424c;
+  --color-ring: #92c4a0;
 
-.strafe-client-preview *::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  /* Flat panel tints behind the feature screenshots, taken from the client's themes. */
+  --color-tint-sage: #1d2b22;
+  --color-tint-dusk: #251f2f;
+  --color-tint-ocean: #1a2433;
 }
 
-.strafe-client-preview *::-webkit-scrollbar-track,
-.strafe-client-preview *::-webkit-scrollbar-corner {
-  background: transparent;
+html {
+  scroll-behavior: smooth;
 }
 
-.strafe-client-preview *::-webkit-scrollbar-thumb {
-  background: hsl(0 0% 28% / 0.5);
-  border-radius: 4px;
-}
-
-.strafe-client-preview *::-webkit-scrollbar-thumb:hover {
-  background: hsl(0 0% 35% / 0.6);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reaction-pop {
-    animation: reaction-pop 0.25s ease-out;
-  }
   [data-reveal] {
     opacity: 0;
     transform: translateY(12px);
@@ -71,18 +64,6 @@
   [data-reveal][data-visible="true"] {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes reaction-pop {
-  0% {
-    transform: scale(0.6);
-  }
-  60% {
-    transform: scale(1.18);
-  }
-  100% {
-    transform: scale(1);
   }
 }
 

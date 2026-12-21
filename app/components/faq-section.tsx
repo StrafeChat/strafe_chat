@@ -29,24 +29,21 @@ const faqs = [
 
 export function FaqSection() {
   return (
-    <section aria-labelledby="faq-heading" id="faq" className="relative scroll-mt-28 px-6 py-20">
-      <div className="mx-auto max-w-3xl">
+    <section aria-labelledby="faq-heading" id="faq" className="scroll-mt-16 border-t border-border py-24 sm:py-32">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <Reveal>
-          <p className="font-mono text-xs font-medium tracking-widest text-primary uppercase">
-            Questions
-          </p>
-          <h2 id="faq-heading" className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h2 id="faq-heading" className="font-display text-3xl font-semibold tracking-[-0.02em] sm:text-[44px] sm:leading-[1.1]">
             Common questions
           </h2>
         </Reveal>
-        <div className="mt-8">
+        <div className="border-t border-border">
           {faqs.map((f, i) => (
             <Reveal key={f.q} delay={i * 40}>
               <details
                 className="faq-item border-b border-border"
                 open={i === 0}
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[15px] font-medium text-foreground [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-base font-medium text-foreground [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <svg
                     viewBox="0 0 24 24"
@@ -61,7 +58,7 @@ export function FaqSection() {
                     <polyline points="6 9 12 15 18 9" />
                   </svg>
                 </summary>
-                <p className="pb-5 pr-8 text-sm leading-relaxed text-muted-foreground">
+                <p className="pb-6 pr-8 text-[15px] leading-relaxed text-muted-foreground">
                   {f.a}
                 </p>
               </details>
