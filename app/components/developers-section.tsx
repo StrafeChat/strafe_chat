@@ -51,9 +51,9 @@ export function DevelopersSection() {
         <Reveal delay={60}>
           <div className="mt-12 overflow-hidden rounded-xl border border-white/10 bg-surface shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
             <picture>
-              <source media="(max-width: 639px)" srcSet="/screens/app-bots-crop.webp" width={1200} height={1020} />
+              <source media="(max-width: 639px)" srcSet="/screens/app-bots-crop-2.webp" width={1200} height={1020} />
               <img
-                src="/screens/app-bots.webp"
+                src="/screens/app-bots-2.webp"
                 alt="The #showcase room: a GitHub webhook posts three new commits, the Forge bot announces a playtest in an embed with five reactions, and a message from kai arrives over a Discord bridge."
                 width={2400}
                 height={1733}
