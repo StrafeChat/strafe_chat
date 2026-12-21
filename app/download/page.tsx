@@ -47,9 +47,9 @@ export default function DownloadPage() {
               </h1>
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-pretty text-muted-foreground">
                 The desktop app for Windows, macOS and Linux. Sign in to any Strafe
-                instance, keep accounts from several side by side, and stay
-                reachable for calls and mentions with the window closed. Updates
-                install themselves.
+                instance, switch between accounts on several of them at once, and
+                stay reachable for calls and mentions with the window closed.
+                Updates install themselves.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-3">
@@ -168,7 +168,15 @@ export default function DownloadPage() {
         </section>
 
         <section aria-label="More ways to run Strafe" className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-          <div className="grid gap-10 md:grid-cols-3">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="border-t border-border pt-6">
+              <h3 className="text-base font-semibold">Every instance, every account</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+                One app works with any Strafe instance: sign-in asks which one. The account
+                switcher in your user menu keeps accounts from as many instances as you like
+                signed in at once, and moves between them in a click.
+              </p>
+            </div>
             <div className="border-t border-border pt-6">
               <h3 className="text-base font-semibold">On a phone or tablet</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
