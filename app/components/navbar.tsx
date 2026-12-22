@@ -10,6 +10,7 @@ const links: { label: string; href: string; external?: boolean }[] = [
   { label: "Features", href: "/#features" },
   { label: "Developers", href: "/#developers" },
   { label: "Self-hosting", href: "/#self-host" },
+  { label: "Compare", href: "/compare/" },
   { label: "Download", href: "/download" },
   { label: "Docs", href: "https://strafe.chat/docs/", external: true },
   { label: "GitHub", href: "https://github.com/StrafeChat", external: true },
@@ -44,7 +45,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-7 md:flex">
+        <ul className="hidden items-center gap-7 lg:flex">
           {links.map((link) => (
             <li key={link.label}>
               <a
@@ -59,7 +60,7 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <a
             href={WEB_APP_URL}
             className="inline-flex h-9 items-center rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/85"
@@ -70,7 +71,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="-mr-2 p-2 text-foreground md:hidden"
+          className="-mr-2 p-2 text-foreground lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
@@ -80,7 +81,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-border px-6 pt-2 pb-6 md:hidden">
+        <div className="border-t border-border px-6 pt-2 pb-6 lg:hidden">
           <ul className="flex flex-col">
             {links.map((link) => (
               <li key={link.label}>
