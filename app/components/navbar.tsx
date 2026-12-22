@@ -62,7 +62,7 @@ export function Navbar() {
         <div className="hidden md:block">
           <a
             href={WEB_APP_URL}
-            className="inline-flex h-9 items-center rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-white"
+            className="inline-flex h-9 items-center rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/85"
           >
             Open Strafe
           </a>

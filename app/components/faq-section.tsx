@@ -3,27 +3,27 @@ import { Reveal } from "@/app/components/reveal";
 const faqs = [
   {
     q: "Is Strafe really open source?",
-    a: "All of it: the clients, the backend, the object store and the tooling are public under AGPL-3.0. Anyone can read, run and improve the code, and anyone who runs a modified version for others has to share their changes.",
+    a: "Yes, all of it. The clients, the backend, the file storage and the deploy scripts are on GitHub under AGPL-3.0. You can read the code, change it and run it. If you run a modified version for other people, you have to share your changes.",
   },
   {
     q: "Can I run my own instance?",
-    a: "Yes. The deploy repository takes one host, one domain and one .env file. ./setup.sh walks you through configuration, and docker compose starts everything, encrypted voice and video included.",
+    a: "Yes. Clone the deploy repository onto a machine with a domain pointed at it. ./setup.sh asks you a few questions and writes the .env file, then docker compose starts everything, including voice and video.",
   },
   {
     q: "What is encrypted, exactly?",
-    a: "Private messages are end-to-end encrypted by default and every voice and video call is. Space rooms can turn encryption on per room. Keys stay with you, so the instance you talk through cannot read E2EE messages.",
+    a: "Every voice and video call is end-to-end encrypted. Private messages between people are too, by default. Messages with a bot are not, because the bot has to read them. Rooms in a space start unencrypted, and you can turn it on for each room. When something is encrypted, the instance you use can't read it.",
   },
   {
     q: "How does federation work?",
-    a: "Every instance is independent, with its own domain, and they talk to each other. Your handle is name@domain, and you can join a space hosted on another instance from your own account.",
+    a: "It works a bit like email. Each instance has its own domain and its own operator, and instances send messages to each other. Your handle is name@domain, and you can join a space on another instance from the account you already have.",
   },
   {
     q: "Can bots use it?",
-    a: "Yes. Create an application under Settings, then Developers, add a bot, and drive it through the gateway and REST API the same way the client does. Bots always wear a BOT tag and cannot read end-to-end encrypted rooms.",
+    a: "Yes. Create an application under Settings, then Developers, and add a bot to it. It uses the same gateway and REST API as the client. Bots always have a BOT tag, and they can't read end-to-end encrypted rooms.",
   },
   {
     q: "Which platforms does it run on?",
-    a: "The web app at strafe.chat/app, desktop apps for Windows, macOS (Apple Silicon and Intel) and Linux, and preview builds for Android and iOS, with the same core and encryption everywhere.",
+    a: "Windows, Linux, and macOS on both Apple Silicon and Intel. The web app is at strafe.chat/app. Android and iOS have preview builds. They all use the same encryption.",
   },
 ];
 

@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'Strafe - FOSS and Free Speech done right',
-  description: 'Strafe is a free and open source communication platform that champions free speech and privacy. Built by the community, for the community.',
+  description: 'Strafe is free, open source chat for friends and communities. Private messages and calls are end-to-end encrypted, and you can host it yourself.',
   keywords: [
     'free speech',
     'open source',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://strafe.chat/',
     title: 'Strafe - FOSS and Free Speech done right',
-    description: 'Free and open source communication platform that champions free speech and privacy. Built by the community, for the community.',
+    description: 'Free, open source chat for friends and communities. Private messages and calls are end-to-end encrypted, and you can host it yourself.',
     images: [
       {
         url: '/strafebanner.jpg',
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Strafe - FOSS and Free Speech done right',
-    description: 'Free and open source communication platform that champions free speech and privacy. Built by the community, for the community.',
+    description: 'Free, open source chat for friends and communities. Private messages and calls are end-to-end encrypted, and you can host it yourself.',
     images: ['/strafebanner.jpg'],
   },
   robots: 'index, follow',
@@ -74,7 +74,7 @@ const organizationJsonLd = {
   url: "https://strafe.chat",
   logo: "https://strafe.chat/favicon.ico",
   description:
-    "Strafe is a privacy-first, federated and self-hostable chat platform. Open source under AGPL-3.0.",
+    "Strafe is an open source chat platform under AGPL-3.0. Anyone can host an instance, and instances talk to each other.",
   sameAs: [
     "https://github.com/StrafeChat",
     "https://x.com/strafechat",
@@ -90,7 +90,7 @@ const softwareJsonLd = {
   operatingSystem: "Web, Windows, macOS, Linux, Android, iOS",
   url: "https://strafe.chat",
   description:
-    "Spaces with rooms and roles, private messages, encrypted voice and video. Self-hostable and end-to-end encrypted.",
+    "Spaces with rooms and roles, private messages, voice and video. Private messages and calls are end-to-end encrypted, and you can host it yourself.",
   license: "https://www.gnu.org/licenses/agpl-3.0",
   offers: {
     "@type": "Offer",

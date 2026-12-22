@@ -31,13 +31,7 @@ export function Reveal({
       { rootMargin: "0px 0px -8% 0px" },
     );
     observer.observe(el);
-    const fallback = setTimeout(() => {
-      el.dataset.visible = "true";
-    }, 1200);
-    return () => {
-      clearTimeout(fallback);
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (

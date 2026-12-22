@@ -75,3 +75,135 @@ html {
 details[open] .faq-chevron {
   transform: rotate(180deg);
 }
+
+/* The hero's theme switcher recolours the page with the client's own palettes
+   (web.strafe.chat src/theme/themes.ts). Strafe Dark is the default above. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-background: #f6f9f4;
+  --color-foreground: #1c3023;
+  --color-card: #e7efe5;
+  --color-surface: #dbe7d9;
+  --color-primary: #316443;
+  --color-primary-foreground: #ffffff;
+  --color-primary-hover: #254f34;
+  --color-muted: #dbe7d9;
+  --color-muted-foreground: #526856;
+  --color-border: #c1d1c0;
+  --color-input: #8ba58d;
+  --color-ring: #316443;
+  --color-tint-sage: #d3e4d3;
+  --color-tint-dusk: #e2daee;
+  --color-tint-ocean: #d6e2ef;
+}
+html[data-theme="midnight"] {
+  --color-background: #0a0b0e;
+  --color-card: #111216;
+  --color-surface: #141519;
+  --color-muted: #1d1f24;
+  --color-muted-foreground: #a3abb8;
+  --color-border: #24272d;
+  --color-input: #33373f;
+}
+html[data-theme="dusk"] {
+  --color-background: #14101c;
+  --color-foreground: #f4f0fa;
+  --color-card: #1b1626;
+  --color-surface: #251f33;
+  --color-primary: #b088e0;
+  --color-primary-foreground: #1b1028;
+  --color-primary-hover: #c3a3ea;
+  --color-muted: #251f33;
+  --color-muted-foreground: #b8aecb;
+  --color-border: #2e2740;
+  --color-input: #453a5e;
+  --color-ring: #b088e0;
+}
+html[data-theme="ocean"] {
+  --color-background: #0e1420;
+  --color-foreground: #eef2f8;
+  --color-card: #141b29;
+  --color-surface: #1c2536;
+  --color-primary: #6ea8e0;
+  --color-primary-foreground: #0b1a2b;
+  --color-primary-hover: #8fbeea;
+  --color-muted: #1c2536;
+  --color-muted-foreground: #a8b4c8;
+  --color-border: #24304a;
+  --color-input: #364768;
+  --color-ring: #6ea8e0;
+}
+
+/* Scroll-linked motion. ScrollProgress sets --p; without it everything sits in its final place. */
+.hero-stage {
+  perspective: 1400px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  section,
+  footer {
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease;
+  }
+
+  .hero-tilt {
+    transform-origin: 50% 100%;
+    transform: rotateX(calc((1 - var(--p, 0)) * 14deg)) scale(calc(0.94 + var(--p, 0) * 0.06));
+  }
+  .grow-in {
+    transform-origin: 50% 0;
+    transform: scale(calc(0.84 + var(--p, 1) * 0.16));
+  }
+  .drift-down {
+    transform: translateY(calc((var(--p, 0.5) - 0.5) * 90px));
+  }
+  .drift-up {
+    transform: translateY(calc((0.5 - var(--p, 0.5)) * 90px));
+  }
+  /* Each step owns a third of the path, starting at --at. */
+  .push-line {
+    transform: scaleY(clamp(0, (var(--p, 1) - var(--at)) * 3, 1));
+  }
+  .push-dot {
+    opacity: clamp(0, (var(--p, 1) - var(--at)) * 12, 1);
+  }
+  /* The turtle faces left, so it walks in from the right, with a waddle. */
+  .turtle-walk {
+    transform: translateX(calc((1 - var(--p, 1)) * min(46vw, 520px)))
+      rotate(calc(sin(var(--p, 1) * 2880deg) * 5deg));
+  }
+  .turtle-hop {
+    animation: turtle-hop 0.5s ease-out;
+  }
+  .theme-wipe {
+    animation: theme-wipe 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .demo-hop {
+    animation: demo-hop 0.35s ease-out;
+  }
+}
+
+@keyframes turtle-hop {
+  35% {
+    transform: translateY(-22px) rotate(-6deg);
+  }
+  70% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+}
+@keyframes theme-wipe {
+  from {
+    clip-path: circle(0% at 50% 0%);
+  }
+  to {
+    clip-path: circle(125% at 50% 0%);
+  }
+}
+@keyframes demo-hop {
+  from {
+    transform: translateX(-10px);
+    color: var(--color-primary);
+  }
+}

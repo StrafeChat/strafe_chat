@@ -1,6 +1,7 @@
 import { Navbar } from "@/app/components/navbar";
 import { Hero } from "@/app/components/hero";
 import { FeaturesSection } from "@/app/components/features-section";
+import { EncryptionDemo } from "@/app/components/encryption-demo";
 import { HighlightsSection } from "@/app/components/highlights-section";
 import { DevelopersSection } from "@/app/components/developers-section";
 import { PushSection } from "@/app/components/push-section";
@@ -18,6 +19,7 @@ export default function Home() {
       <main>
         <Hero />
         <FeaturesSection />
+        <EncryptionDemo />
         <HighlightsSection />
         <DevelopersSection />
         <PushSection />

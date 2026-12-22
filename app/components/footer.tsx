@@ -40,7 +40,7 @@ export function Footer() {
               <span className="font-display text-lg font-semibold text-foreground">Strafe</span>
             </Link>
             <p className="text-sm text-muted-foreground mb-4 text-pretty">
-              Open source chat for friends and communities. Private by design, yours to host.
+              Open source chat for friends and communities. You can host it yourself.
             </p>
             <div className="flex gap-4">
               <Link

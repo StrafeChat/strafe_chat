@@ -66,17 +66,16 @@ export function DownloadSection() {
             id="download-heading"
             className="font-display text-3xl font-semibold tracking-[-0.02em] text-balance sm:text-[44px] sm:leading-[1.1]"
           >
-            Strafe on your desktop.
+            Get the desktop app
           </h2>
           <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-pretty text-muted-foreground">
-            One app for every instance: sign in wherever Strafe runs, switch
-            accounts in a click, and get calls and mentions with the window
-            closed. Updates install themselves.
+            Sign in to any instance and keep several accounts open. Calls and mentions
+            still reach you after you close the window. Updates install themselves.
           </p>
           {release && (
             <p className="mt-4 text-sm text-muted-foreground">
               Version {release.version}
-              {release.prerelease && " (pre-release)"}
+              {release.prerelease && ", pre-release"}
             </p>
           )}
         </div>

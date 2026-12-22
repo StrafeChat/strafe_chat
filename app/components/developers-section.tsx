@@ -4,19 +4,19 @@ import { Reveal } from "@/app/components/reveal";
 const tools = [
   {
     title: "Bots",
-    body: "Rich embeds, reactions, roles, moderation and a realtime gateway, with strafe.js, a TypeScript library that will feel familiar if you've written a Discord bot.",
+    body: "Bots can send embeds, react, manage roles and moderate. strafe.js is our TypeScript library. If you've written a Discord bot, you'll recognise most of it.",
   },
   {
     title: "Webhooks",
-    body: "Post from anything that can send an HTTP request. Point a GitHub repository at one and pushes, pull requests and releases arrive formatted.",
+    body: "Anything that can send an HTTP request can post to a room. Point a GitHub repository at one and its pushes, pull requests and releases show up formatted.",
   },
   {
     title: "Bridges",
-    body: "Relay a room to another platform. People on the other side show up with their own name and a tag saying where they're from.",
+    body: "Connect a room to another platform. People on the other side show up under their own name, with a tag saying where they're from.",
   },
   {
     title: "Bots in voice",
-    body: "A music bot can join a voice room, and its audio is end-to-end encrypted like everyone else's.",
+    body: "A music bot can join a voice room. Its audio is end-to-end encrypted like everyone else's.",
   },
 ];
 
@@ -40,16 +40,17 @@ export function DevelopersSection() {
             id="developers-heading"
             className="max-w-3xl font-display text-3xl font-semibold tracking-[-0.02em] text-balance sm:text-[44px] sm:leading-[1.1]"
           >
-            Build whatever your community needs.
+            Bots, webhooks and bridges
           </h2>
           <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-pretty text-muted-foreground">
-            A documented API, a realtime gateway and OAuth2, open to anyone with
-            an account. No approval queue, no paid tier for the good parts.
+            Anyone with an account can use the API, the realtime gateway and OAuth2. You
+            don&apos;t wait for approval and you don&apos;t pay. The docs cover all
+            three.
           </p>
         </Reveal>
 
         <Reveal delay={60}>
-          <div className="mt-12 overflow-hidden rounded-xl border border-white/10 bg-surface shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
+          <div className="mt-12 overflow-hidden rounded-xl border border-foreground/10 bg-surface shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
             <picture>
               <source media="(max-width: 639px)" srcSet="/screens/app-bots-crop-2.webp" width={1200} height={1020} />
               <img
@@ -79,13 +80,13 @@ export function DevelopersSection() {
           <div className="mt-20 grid items-center gap-10 rounded-2xl bg-card px-6 py-10 sm:px-10 sm:py-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
             <div>
               <h3 className="font-display text-2xl font-semibold tracking-[-0.01em] sm:text-[30px] sm:leading-tight">
-                Sign in with Strafe.
+                Sign in with Strafe
               </h3>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-                Every instance is an OAuth2 provider. Let people sign in to your
-                website, game or tool with the account they already have, and
-                ask only for what you need. A token can never read messages or
-                post as anyone, and people can revoke it from their settings.
+                Every instance is an OAuth2 provider, so people can sign in to your website
+                or game with the account they already have. You pick which details to ask
+                for. The token can&apos;t read messages or post as anyone, and people can
+                revoke it in their settings.
               </p>
               <a
                 href="https://strafe.chat/docs/oauth2/"

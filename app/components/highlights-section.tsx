@@ -1,25 +1,26 @@
 import { Reveal } from "@/app/components/reveal";
+import { ScrollProgress } from "@/app/components/scroll-progress";
 
 const voiceFacts = [
   {
-    title: "Encrypted, every call",
-    body: "Voice, video and screen shares are end-to-end encrypted with keys rotated whenever someone joins or leaves. No exceptions, no setting to forget.",
+    title: "Every call is encrypted",
+    body: "Voice, video and screen shares are end-to-end encrypted, and the keys change whenever someone joins or leaves. A browser that can't encrypt the call can't join it.",
   },
   {
-    title: "1440p at 60 fps, for everyone",
-    body: "Pick the resolution and frame rate when you share. Nothing is held back for a subscription, because there isn't one.",
+    title: "Screen share at 1440p, 60 fps",
+    body: "Pick the resolution and frame rate when you share. Strafe has no subscription, so everyone gets the same options.",
   },
   {
     title: "Noise suppression on your device",
-    body: "Keyboard clatter and fans are filtered before your voice leaves your computer. Your microphone never goes to a third party.",
+    body: "RNNoise filters out keyboards and fans before your voice leaves your computer. We don't send your microphone to another company to clean it up.",
   },
 ];
 
 const activityPoints = [
-  "Games are spotted by the desktop app: Steam, Epic, Heroic, Lutris, or anything you add",
-  "Songs come from Spotify, Apple Music and most desktop players, cover art included",
-  "Off until you turn it on, and only friends and people in your spaces can see it",
-  "Optionally list recent games on your profile; they disappear after 14 days",
+  "The desktop app spots games from Steam, Epic, Heroic and Lutris, plus any you add",
+  "It picks up songs from Spotify, Apple Music and most desktop players",
+  "Only friends and people in your spaces can see it",
+  "You can list recent games on your profile. Each one disappears after 14 days",
 ];
 
 export function HighlightsSection() {
@@ -28,16 +29,17 @@ export function HighlightsSection() {
       <div className="mx-auto max-w-6xl px-6 pt-24 sm:pt-32">
         <Reveal>
           <h2 className="max-w-3xl font-display text-3xl font-semibold tracking-[-0.02em] text-balance sm:text-[44px] sm:leading-[1.1]">
-            Hang out like you&rsquo;re in the same room.
+            Voice, video and screen sharing
           </h2>
           <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-pretty text-muted-foreground">
-            Drop into a voice room, turn on your camera, or stream your game to
-            everyone at once. It&rsquo;s the same on desktop, mobile and the web.
+            Click a voice room and you&apos;re in. Nobody has to call anybody. Turn on
+            your camera or stream your game to the room, from the desktop app, your
+            phone or a browser.
           </p>
         </Reveal>
 
-        <Reveal delay={60}>
-          <div className="mt-12 overflow-hidden rounded-xl border border-white/10 bg-surface shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
+        <ScrollProgress className="mt-12">
+          <div className="grow-in overflow-hidden rounded-xl border border-foreground/10 bg-surface shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/screens/app-voice.webp"
@@ -48,7 +50,7 @@ export function HighlightsSection() {
               className="block w-full"
             />
           </div>
-        </Reveal>
+        </ScrollProgress>
 
         <div className="mt-12 grid gap-10 sm:grid-cols-3">
           {voiceFacts.map((f, i) => (
@@ -65,12 +67,12 @@ export function HighlightsSection() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-24 sm:py-32 md:grid-cols-2 md:gap-16">
         <Reveal>
           <h2 className="font-display text-3xl font-semibold tracking-[-0.02em] text-balance sm:text-[44px] sm:leading-[1.1]">
-            See what your friends are up to.
+            See what your friends are playing
           </h2>
           <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-pretty text-muted-foreground">
-            The game someone is playing and the song they have on show up on
-            their profile, with the cover, the studio and how far into the
-            track they are. Shared only if they choose to.
+            A profile can show the game someone is playing and the song they have on,
+            with the cover art and how far into the track they are. Some people love
+            this and some find it creepy, so it stays off until you turn it on.
           </p>
           <ul className="mt-7 max-w-lg space-y-3 border-t border-border pt-6">
             {activityPoints.map((p) => (
@@ -82,8 +84,8 @@ export function HighlightsSection() {
           </ul>
         </Reveal>
 
-        <Reveal delay={80}>
-          <div className="flex flex-col items-center gap-5 rounded-2xl bg-tint-dusk px-6 py-10 sm:px-10">
+        <ScrollProgress mode="through">
+          <div className="flex flex-col items-center gap-5 overflow-hidden rounded-2xl bg-tint-dusk px-6 py-16 sm:px-10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/screens/activity-game.webp"
@@ -91,7 +93,7 @@ export function HighlightsSection() {
               width={638}
               height={632}
               loading="lazy"
-              className="w-full max-w-[300px] self-start drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)] sm:ml-[4%]"
+              className="drift-down w-full max-w-[300px] self-start drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)] sm:ml-[4%]"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -100,10 +102,10 @@ export function HighlightsSection() {
               width={638}
               height={690}
               loading="lazy"
-              className="w-full max-w-[300px] self-end drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)] sm:mr-[4%]"
+              className="drift-up w-full max-w-[300px] self-end drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)] sm:mr-[4%]"
             />
           </div>
-        </Reveal>
+        </ScrollProgress>
       </div>
     </section>
   );

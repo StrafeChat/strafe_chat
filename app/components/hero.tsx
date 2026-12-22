@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Download } from "lucide-react";
 import {
   PLATFORMS,
@@ -9,6 +9,7 @@ import {
   useDesktopRelease,
   usePlatform,
 } from "@/app/lib/desktop-release";
+import { ScrollProgress } from "@/app/components/scroll-progress";
 
 // Real captures of the web client (a demo space on a local instance), one per built-in theme.
 const THEMES = [
@@ -24,7 +25,16 @@ type ThemeId = (typeof THEMES)[number]["id"];
 export function Hero() {
   const { release } = useDesktopRelease();
   const platform = usePlatform();
-  const [theme, setTheme] = useState<ThemeId>("dark");
+  // `from` stays underneath while the picked theme's screenshot wipes in over it.
+  const [{ theme, from }, setPick] = useState<{ theme: ThemeId; from: ThemeId | null }>({ theme: "dark", from: null });
+
+  // The picked theme recolours the whole page (globals.css), not only the screenshot.
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    return () => {
+      delete document.documentElement.dataset.theme;
+    };
+  }, [theme]);
 
   const primaryHref =
     platform && release
@@ -38,12 +48,13 @@ export function Hero() {
           id="hero-heading"
           className="font-display text-5xl font-semibold tracking-[-0.03em] text-balance sm:text-7xl"
         >
-          Chat that stays yours.
+          Group chat you can host yourself
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
-          Spaces, rooms, voice and video for your friends and communities.
-          Private messages and calls are end-to-end encrypted, there are no ads
-          or trackers, and you can run the whole thing on your own server.
+          Strafe has text rooms, voice and video for your friends and communities.
+          Private messages and calls are end-to-end encrypted. We don&apos;t run ads
+          or trackers, and if you&apos;d rather not depend on us at all, you can put
+          the whole thing on your own server.
         </p>
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -63,7 +74,8 @@ export function Hero() {
           </a>
         </div>
         <p className="mt-5 text-sm text-muted-foreground">
-          Free and open source. Windows, macOS, Linux, Android, iOS and the web.
+          Free and open source. Runs on Windows, macOS, Linux and the web, with
+          Android and iOS in preview.
         </p>
       </div>
 
@@ -72,7 +84,7 @@ export function Hero() {
         <div aria-hidden className="absolute inset-x-0 top-1/2 bottom-0 border-t border-border bg-card" />
 
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-4 hidden items-center justify-center gap-1 sm:flex" role="radiogroup" aria-label="Preview a theme">
+          <div className="mb-4 hidden items-center justify-center gap-1 sm:flex" role="radiogroup" aria-label="Try a theme on this page">
             {THEMES.map((t) => {
               const active = t.id === theme;
               return (
@@ -81,7 +93,7 @@ export function Hero() {
                   type="button"
                   role="radio"
                   aria-checked={active}
-                  onClick={() => setTheme(t.id)}
+                  onClick={() => t.id !== theme && setPick({ theme: t.id, from: theme })}
                   className={`inline-flex h-8 items-center gap-2 rounded-full px-3 text-[13px] transition-colors ${
                     active
                       ? "bg-muted text-foreground"
@@ -100,7 +112,8 @@ export function Hero() {
           </div>
 
           {/* Desktop: the client itself. Phones: the mobile app's capture of the same room. */}
-          <div className="relative hidden aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-surface shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] sm:block">
+          <ScrollProgress mode="start" className="hero-stage">
+          <div className="hero-tilt relative hidden aspect-[16/10] overflow-hidden rounded-xl border border-foreground/10 bg-surface shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] sm:block">
             {THEMES.map((t) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -116,13 +129,13 @@ export function Hero() {
                 height={1500}
                 loading={t.id === "dark" ? "eager" : "lazy"}
                 fetchPriority={t.id === "dark" ? "high" : undefined}
-                className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ${
-                  t.id === theme ? "opacity-100" : "opacity-0"
+                className={`absolute inset-0 size-full object-cover object-top ${
+                  t.id === theme ? `z-20 ${from ? "theme-wipe" : ""}` : t.id === from ? "z-10" : "opacity-0"
                 }`}
               />
             ))}
           </div>
-          <div className="mx-auto max-w-[300px] overflow-hidden rounded-[28px] border border-white/10 bg-surface shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] sm:hidden">
+          <div className="hero-tilt mx-auto max-w-[300px] overflow-hidden rounded-[28px] border border-foreground/10 bg-surface shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] sm:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/screens/phone-chat.webp"
@@ -132,6 +145,7 @@ export function Hero() {
               className="block w-full"
             />
           </div>
+          </ScrollProgress>
         </div>
       </div>
     </section>
