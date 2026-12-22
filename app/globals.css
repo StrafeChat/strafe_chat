@@ -47,6 +47,43 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Where a mouse is in use the native bars are hidden and lib/overlay-scrollbars.ts draws a thin
+   thumb over the content instead. Without JavaScript the native ones stay, in our colours. */
+html {
+  scrollbar-color: color-mix(in srgb, var(--color-foreground) 32%, transparent) transparent;
+}
+@media (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+}
+/* No transition on its size: it grows from the far edge, so a slow one slips out from under the
+   pointer and a quick press misses. */
+.overlay-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-foreground) 32%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.12s ease;
+  will-change: transform;
+}
+.overlay-scrollbar-thumb.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.overlay-scrollbar-thumb:hover,
+.overlay-scrollbar-thumb.is-dragging {
+  background: color-mix(in srgb, var(--color-foreground) 50%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

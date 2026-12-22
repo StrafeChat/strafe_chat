@@ -1,3 +1,4 @@
+import { OverlayScrollbars } from "@/app/components/overlay-scrollbars";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import { preconnect } from "react-dom";
@@ -103,6 +104,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <OverlayScrollbars />
       </body>
     </html>
   );
