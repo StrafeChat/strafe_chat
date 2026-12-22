@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import { preconnect } from "react-dom";
+import { SITE_NAME, pageMetadata } from "@/app/lib/metadata";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,47 +21,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Strafe - FOSS and Free Speech done right',
-  description: 'Strafe is free, open source chat for friends and communities. Private messages and calls are end-to-end encrypted, and you can host it yourself.',
+  ...pageMetadata({
+    path: "/",
+    title: "Group chat you can host yourself",
+    tabTitle: "Strafe - Open source group chat you can host yourself",
+    description:
+      "Free, open source chat with text rooms, voice and video. Private messages and calls are end-to-end encrypted. No ads or trackers.",
+  }),
+  applicationName: SITE_NAME,
   keywords: [
-    'free speech',
-    'open source',
-    'FOSS',
-    'chat platform',
-    'messaging',
-    'communication',
-    'privacy',
-    'discord alternative',
-    'VOIP',
+    "open source chat",
+    "self-hosted chat",
+    "group chat",
+    "encrypted chat",
+    "voice and video chat",
+    "federated chat",
+    "discord alternative",
+    "AGPL",
   ],
-  authors: [{ name: 'Strafe' }],
-  icons: { icon: '/favicon.ico' },
-  manifest: '/manifest.webmanifest',
-  openGraph: {
-    type: 'website',
-    url: 'https://strafe.chat/',
-    title: 'Strafe - FOSS and Free Speech done right',
-    description: 'Free, open source chat for friends and communities. Private messages and calls are end-to-end encrypted, and you can host it yourself.',
-    images: [
-      {
-        url: '/strafebanner.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Strafe - FOSS and Free Speech done right',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Strafe - FOSS and Free Speech done right',
-    description: 'Free, open source chat for friends and communities. Private messages and calls are end-to-end encrypted, and you can host it yourself.',
-    images: ['/strafebanner.jpg'],
-  },
-  robots: 'index, follow',
-  metadataBase: new URL('https://strafe.chat/'),
-  alternates: {
-    canonical: '/',
-  },
+  authors: [{ name: "Strafe" }],
+  icons: { icon: "/favicon.ico" },
+  manifest: "/manifest.webmanifest",
+  robots: "index, follow",
+  metadataBase: new URL("https://strafe.chat/"),
 };
 
 export const viewport: Viewport = {

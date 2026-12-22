@@ -1,5 +1,12 @@
+import { pageMetadata } from "@/app/lib/metadata";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = pageMetadata({
+  path: "/privacy/",
+  title: "Privacy Policy",
+  description: "What data Strafe collects, why, how long it is kept and how to have it deleted.",
+});
 
 export default function PrivacyPolicy() {
   return (

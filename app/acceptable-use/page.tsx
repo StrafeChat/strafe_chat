@@ -1,5 +1,12 @@
+import { pageMetadata } from "@/app/lib/metadata";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata = pageMetadata({
+  path: "/acceptable-use/",
+  title: "Acceptable Use",
+  description: "What is and is not allowed on strafe.chat, and what happens when someone breaks the rules.",
+});
 
 export default function AcceptableUsePolicy() {
   return (

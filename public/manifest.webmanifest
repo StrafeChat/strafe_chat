@@ -1,7 +1,7 @@
 {
   "name": "Strafe",
   "short_name": "Strafe",
-  "description": "Private, end-to-end encrypted chat.",
+  "description": "Open source group chat with encrypted private messages and calls.",
   "start_url": "/app",
   "scope": "/",
   "id": "/",

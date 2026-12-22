@@ -8,25 +8,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: base + "/", lastModified: now, changeFrequency: "weekly", priority: 1 },
     {
-      url: base + "/download",
+      url: base + "/download/",
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: base + "/privacy",
+      url: base + "/privacy/",
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.4,
     },
     {
-      url: base + "/terms",
+      url: base + "/terms/",
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.4,
     },
     {
-      url: base + "/acceptable-use",
+      url: base + "/acceptable-use/",
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.4,
