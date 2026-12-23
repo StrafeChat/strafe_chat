@@ -18,24 +18,32 @@ export function pageMetadata({
   title,
   tabTitle = `${title} - ${SITE_NAME}`,
   description,
+  image = previewImage,
+  published,
 }: {
   path: string;
   title: string;
   tabTitle?: string;
   description: string;
+  image?: typeof previewImage;
+  /** Set on a blog post: its date, YYYY-MM-DD. */
+  published?: string;
 }): Metadata {
   return {
     title: tabTitle,
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(path.startsWith("/blog/") && { types: { "application/atom+xml": "/blog/feed.xml" } }),
+    },
     openGraph: {
-      type: "website",
+      ...(published ? { type: "article", publishedTime: published } : { type: "website" }),
       siteName: SITE_NAME,
       url: path,
       title,
       description,
-      images: [previewImage],
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description, images: [previewImage] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }

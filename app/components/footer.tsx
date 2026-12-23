@@ -4,7 +4,7 @@ import { Github } from "lucide-react";
 
 const footerLinks = {
   Product: ["Features", "Download", "Self-hosting", "Compare", "Open Strafe"],
-  Resources: ["Documentation", "API Reference", "Community", "Source code"],
+  Resources: ["Blog", "Documentation", "API Reference", "Community", "Source code"],
   Legal: ["Privacy Policy", "Terms of Service", "Acceptable Use"],
 };
 
@@ -14,6 +14,7 @@ const legalPaths: Record<string, string> = {
   "Acceptable Use": "/acceptable-use",
   Download: "/download",
   Compare: "/compare/",
+  Blog: "/blog/",
   Features: "/#features",
   "Self-hosting": "/#self-host",
   "Open Strafe": "https://strafe.chat/app",

@@ -12,6 +12,7 @@ const links: { label: string; href: string; external?: boolean }[] = [
   { label: "Self-hosting", href: "/#self-host" },
   { label: "Compare", href: "/compare/" },
   { label: "Download", href: "/download" },
+  { label: "Blog", href: "/blog/" },
   { label: "Docs", href: "https://strafe.chat/docs/", external: true },
   { label: "GitHub", href: "https://github.com/StrafeChat", external: true },
 ];
